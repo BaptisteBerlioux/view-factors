@@ -1,0 +1,8 @@
+# Personal notes for Claude Code (contain local paths)
+CLAUDE.md
+
+# Jupyter autosave copies
+.ipynb_checkpoints/
+
+# Python cache
+__pycache__/
