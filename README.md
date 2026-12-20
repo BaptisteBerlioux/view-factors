@@ -77,6 +77,12 @@ Notes:
 - The Monte Carlo occlusion test is exact when every rectangle has a pair of edges parallel to an axis (true here); otherwise it becomes approximate.
 - **pyviewfactor convention:** `pvf.compute_viewfactor(A, B)` returns the view factor *from B to A*.
 
+## Future work
+
+- [ ] **Ray-casting Monte Carlo.** Replace the paired-sample estimator, which converges slowly and comes out low for surfaces sharing an edge (F12, F34, F56), with ray casting: shoot rays from surface i in cosine-weighted directions and record the first surface hit. There is no 1/r² term, one run gives a whole matrix row, and each row sums to 1 by construction. `segments_cross_rectangle` already holds most of the intersection test.
+- [ ] **Radiative heat balance.** Combine `F_final` with surface emissivities and temperatures to solve the radiosity equations (a 6×6 linear system with `numpy.linalg.solve`). This gives the net radiative flux on the panel [W m^-2] for the PV thermal model.
+- [ ] **General geometries.** The crossed-string method handles a single reflex corner. A general shortest-path search around several reflex corners would cover any 2D cross-section: bifacial panels, other float profiles, east–west rows, and non-PV enclosures. For arbitrary 3D geometries, the ray-casting Monte Carlo above is the general route.
+
 ## Contributing
 
 Cell outputs are stripped from the notebook at each commit by [nbstripout](https://github.com/kynan/nbstripout) (installed with `requirements.txt`), to keep the repository light. After cloning, activate the filter once, from the repository root:
